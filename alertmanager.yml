@@ -1,6 +1,6 @@
 global:
   resolve_timeout: 1m
-  slack_api_url: 'https://hooks.slack.com/services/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'
+  slack_api_url_file: /etc/alertmanager/secrets/slack_api_url
 
 route:
   receiver: 'slack-notifications'
@@ -39,4 +39,3 @@ receivers:
         {{ range .Labels.SortedPairs }} • *{{ .Name }}:* `{{ .Value }}`
         {{ end }}
       {{ end }}
-
